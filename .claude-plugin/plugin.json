@@ -1,0 +1,12 @@
+{
+  "name": "iac-github-actions",
+  "version": "1.0.0",
+  "description": "End-to-end IaC + GitHub Actions automation: clone a repo, analyze its architecture, generate Terraform and GitHub Actions workflows, push to a branch, merge, monitor pipeline execution, and auto-fix failures until the pipeline succeeds.",
+  "author": {
+    "name": "Kiran Kumar N"
+  },
+  "license": "MIT",
+  "keywords": ["terraform", "github-actions", "cicd", "iac", "aws", "gcp", "azure", "deploy", "devops", "pipeline"],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}

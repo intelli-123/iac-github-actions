@@ -1,0 +1,33 @@
+{
+  "PostToolUse": [
+    {
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash -c \"FILE='${CLAUDE_TOOL_INPUT_FILE_PATH:-}'; [[ \"$FILE\" == *.tf ]] && DIR=$(dirname \"$FILE\") && echo '[hook] .tf file written — running terraform validate...' && terraform -chdir=\"$DIR\" validate -no-color 2>&1 || true\""
+        }
+      ]
+    },
+    {
+      "matcher": "Write|Edit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash -c \"FILE='${CLAUDE_TOOL_INPUT_FILE_PATH:-}'; [[ \"$FILE\" == *.yml || \"$FILE\" == *.yaml ]] && [[ \"$FILE\" == */.github/workflows/* ]] && echo '[hook] GitHub Actions workflow written — validating YAML syntax...' && python3 -c \"import yaml,sys; yaml.safe_load(open('$FILE'))\" && echo '[hook] YAML valid.' || echo '[hook] Warning: YAML syntax error — check the workflow file.' 2>&1 || true\""
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "Bash",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash -c \"CMD='${CLAUDE_TOOL_INPUT_COMMAND:-}'; if echo \"$CMD\" | grep -q 'git push'; then echo '[hook] About to push to remote — verifying gh auth status...'; gh auth status 2>&1 | grep -q 'Logged in' && echo '[hook] GitHub auth OK.' || echo '[hook] Warning: gh auth may not be configured. Ensure PAT is set via GH_TOKEN or gh auth login.'; fi\""
+        }
+      ]
+    }
+  ]
+}
